@@ -1,0 +1,15 @@
+{
+    "name": "NFT #0",
+    "description": "This is the authentic metadata for NFT #0",
+    "image": "ipfs://bafybeiguoayvm6ruw6fg443be4aceuxrhk7obxmqzjbodycaqjn6g7hnpy/0.png",
+    "attributes": [
+        {
+            "trait_type": "Rarity",
+            "value": "Common"
+        },
+        {
+            "trait_type": "Level",
+            "value": 1
+        }
+    ]
+}
