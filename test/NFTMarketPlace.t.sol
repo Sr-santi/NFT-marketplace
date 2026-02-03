@@ -313,6 +313,9 @@ contract NFTMarketPlaceTest is Test {
         assertEq(mockNFT.ownerOf(tokenId), user2);
         vm.stopPrank();
 
+        // validate that funds are transferred to the seller
+        assertEq(address(user1).balance, price);
+
         // VERIFY: Approval is cleared
         assertEq(mockNFT.getApproved(tokenId), address(0));
     }
