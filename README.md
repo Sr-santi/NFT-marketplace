@@ -1,66 +1,41 @@
-## Foundry
+# NFT Marketplace
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+A fixed-price NFT marketplace and an ERC-721 collection in Solidity, built with Foundry and OpenZeppelin.
 
-Foundry consists of:
+## Contracts
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+**`src/NFTMarketPlace.sol`**: list, reprice, cancel and buy any ERC-721.
 
-## Documentation
+- `listNFT(nft, tokenId, price)`: the owner lists a token after approving the marketplace.
+- `updateListing` / `cancelListing`: seller only.
+- `buyNFT(nft, tokenId)`: pay the exact price in ETH; the marketplace re-checks ownership and approval, transfers the token and pays the seller.
+- `ReentrancyGuard` on every state change; custom errors for double listing, unchanged price, lost ownership or approval.
 
-https://book.getfoundry.sh/
+**`src/NFTCollection.sol`**: an `ERC721URIStorage` collection with a fixed supply and an IPFS base URI; anyone can `mint()` the next token until supply runs out.
 
-## Usage
+Deployed on Arbitrum One: [`0x5ac06b9e2165c7bf2646544ab9e3326710a27c2c`](https://arbiscan.io/address/0x5ac06b9e2165c7bf2646544ab9e3326710a27c2c) (collection, supply 2).
 
-### Build
+## Build and test
 
-```shell
-$ forge build
+Needs [Foundry](https://book.getfoundry.sh/).
+
+```sh
+git clone --recurse-submodules https://github.com/Sr-santi/NFT-marketplace.git
+cd NFT-marketplace
+forge test
 ```
 
-### Test
+13 tests cover listing, repricing, cancelling and buying, including each revert path.
 
-```shell
-$ forge test
+## Deploy a collection
+
+```sh
+PRIVATE_KEY=<key> forge script script/DeployNFTCollection.s.sol --rpc-url <rpc_url> --broadcast
 ```
 
-### Format
+`utils/generate_metadata.py` writes the JSON metadata files for the collection's tokens.
 
-```shell
-$ forge fmt
-```
+## Next
 
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+- Marketplace fees.
+- Payment in ERC-20 tokens or stablecoins.
